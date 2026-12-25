@@ -341,4 +341,22 @@
     if (pre) setTimeout(() => pre.classList.add("is-done"), 260);
   });
   setTimeout(() => { const pre = $("#preloader"); if (pre) pre.classList.add("is-done"); }, 2200);
+
+  /* ---------- Remote catalog (from the admin panel) ---------- */
+  const REMOTE_JSON = "https://raw.githubusercontent.com/yousifma7moud09-lgtm/dishabrand0/main/data/products.json";
+  function applyRemote(data) {
+    if (!data || !Array.isArray(data.products) || !data.products.length) return;
+    D.products.length = 0;
+    data.products.forEach((p) => D.products.push(p));
+    if (data.whatsapp) D.whatsapp = String(data.whatsapp);
+    cart = cart.filter((l) => byId(l.id) && l.qty > 0);
+    save();
+    wireStaticWa();
+    render();
+    syncCart();
+  }
+  fetch(REMOTE_JSON + "?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then(applyRemote)
+    .catch(() => {});
 })();
