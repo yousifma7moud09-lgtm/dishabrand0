@@ -19,7 +19,7 @@ window.DISHA = {
       name: "طقم ناوتيلوس ستيل + أسورة كريستال",
       cat: "sets",
       price: 350,
-      img: "assets/img/p-nautilus.webp",
+      img: "assets/img/p-nautilus.webp?v=4",
       tag: "الأكثر طلبًا",
       desc: "ساعة ستانلس ستيل بتصميم هندسي مميز، ومعاها أسورة كريستال — شياكة وفخامة في طقم واحد."
     },
@@ -28,7 +28,7 @@ window.DISHA = {
       name: "ساعة رويال كلاسيك ستيل",
       cat: "watches",
       price: 400,
-      img: "assets/img/p-royal.webp",
+      img: "assets/img/p-royal.webp?v=4",
       tag: "",
       desc: "ساعة ستيل بميناء أسود وتفاصيل كرونوغراف، شكل كلاسيك يناسب الشغل والخروجات."
     },
@@ -37,7 +37,7 @@ window.DISHA = {
       name: "ساعة رويال تو-تون",
       cat: "watches",
       price: 380,
-      img: "assets/img/p-rolex-tt.webp",
+      img: "assets/img/p-rolex-tt.webp?v=4",
       tag: "",
       desc: "ستيل وذهبي، ميناء فاتح وعلبة متوسطة — لوك راقي من غير مبالغة."
     },
@@ -46,7 +46,7 @@ window.DISHA = {
       name: "كاسيو سكلتون أزرق",
       cat: "watches",
       price: 650,
-      img: "assets/img/p-casio-skel.webp",
+      img: "assets/img/p-casio-skel.webp?v=4",
       tag: "جديد",
       desc: "الشكل الجديد بكاسيو، ميناء سكلتون بعقارب حرارية واستيك أزرق — من أقوى القطع في المجموعة."
     },
@@ -55,7 +55,7 @@ window.DISHA = {
       name: "كاسيو سكوير أزرق",
       cat: "watches",
       price: 550,
-      img: "assets/img/p-casio-square.webp",
+      img: "assets/img/p-casio-square.webp?v=4",
       tag: "",
       desc: "كاسيو سكوير بميناء أزرق واستيك سيليكون مريح، خفيفة على اليد وشكلها ملفت."
     },
@@ -64,7 +64,7 @@ window.DISHA = {
       name: "باكدج الأسود الكامل",
       cat: "sets",
       price: 450,
-      img: "assets/img/p-black-set.webp",
+      img: "assets/img/p-black-set.webp?v=4",
       tag: "عرض",
       desc: "ساعة ستيل ميناء أسود + سلسلة أفريقيا + أسورة جلد — عرض الأسود لعشاق الأسود."
     },
@@ -73,7 +73,7 @@ window.DISHA = {
       name: "محفظة SAVFOX جلد طبيعي",
       cat: "wallets",
       price: 250,
-      img: "assets/img/p-wallet.webp",
+      img: "assets/img/p-wallet.webp?v=4",
       tag: "",
       desc: "محفظة سيفوكس سودة أصلية خامة طبيعية، سنبك مغناطيس قوي ومساحة للكروت."
     },
@@ -82,7 +82,7 @@ window.DISHA = {
       name: "طقم أساور ستيل (فضي + أسود)",
       cat: "bracelets",
       price: 200,
-      img: "assets/img/p-bracelet-set.webp",
+      img: "assets/img/p-bracelet-set.webp?v=4",
       tag: "",
       desc: "أسورتين ستانلس بتصميم مقطع، تقدر تلبسهم مع بعض أو كل واحد لوحده."
     },
@@ -91,7 +91,7 @@ window.DISHA = {
       name: "أسورة جلد كلاسيك",
       cat: "bracelets",
       price: 150,
-      img: "assets/img/p-leather-bracelet.webp",
+      img: "assets/img/p-leather-bracelet.webp?v=4",
       tag: "",
       desc: "جلد مقصوص بسنبك ستيل — بسيطة وبتكمّل أي لوك."
     },
@@ -100,7 +100,7 @@ window.DISHA = {
       name: "طقم سلاسل كريستال",
       cat: "necklaces",
       price: 200,
-      img: "assets/img/p-crystal-set.webp",
+      img: "assets/img/p-crystal-set.webp?v=4",
       tag: "",
       desc: "سلسلة رفيعة بكريستال لامع مع قلادة دائرية — طقم ناعم للبنات."
     },
@@ -109,7 +109,7 @@ window.DISHA = {
       name: "استاند ساعات خشبي",
       cat: "accessories",
       price: 350,
-      img: "assets/img/p-stand.webp",
+      img: "assets/img/p-stand.webp?v=4",
       tag: "",
       desc: "استاند خشبي بشماليون — بيحافظ على ساعتك وبيزوّد شكل التسريحة."
     }
