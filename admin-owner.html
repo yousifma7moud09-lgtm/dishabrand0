@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — DISHA BRAND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c9a44c; --gold-2:#e7cd8a; --bg:#0a0a0b; --panel:#131315; --panel-2:#1a1a1d;
+  --line:#2a2a2e; --text:#f4f1ea; --muted:#9d978c; --ok:#4ec98a; --warn:#e8a33d; --bad:#e5645c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 80% -10%, #1a1712 0%, var(--bg) 55%) fixed;color:var(--text);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold-2)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 80px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
+  padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+.brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;
+  background:linear-gradient(145deg,var(--gold),#8d6d24);color:#0a0a0b;font-size:16px}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--text);padding:10px 14px;cursor:pointer;transition:.15s;line-height:1}
+button:hover,.btn:hover{border-color:var(--gold);color:var(--gold-2)}
+button.gold{background:linear-gradient(145deg,var(--gold),#a37f2d);border-color:transparent;color:#0a0a0b}
+button.gold:hover{filter:brightness(1.08);color:#0a0a0b}
+button.ghost{background:transparent}
+button.sm{padding:7px 10px;font-size:12.5px;border-radius:8px}
+button.danger:hover{border-color:var(--bad);color:var(--bad)}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 12px;color:var(--gold-2)}
+p.sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;line-height:1.7}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px;font-weight:600}
+input,textarea,select{width:100%;font-family:inherit;font-size:14px;color:var(--text);background:#0e0e10;
+  border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:74px;resize:vertical}
+.row{display:grid;gap:12px}
+@media(min-width:700px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
+.field{margin-bottom:12px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:9px;background:#000}
+.item .nm{font-weight:700;font-size:14px;margin:0 0 3px}
+.item .mt{font-size:12px;color:var(--muted);margin:0}
+.item .mt b{color:var(--gold-2);font-size:13px}
+.item .acts{display:flex;gap:6px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.on{border-color:var(--gold);color:var(--gold-2)}
+.hide{display:none!important}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.stat div{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.stat b{display:block;font-size:19px;color:var(--text)}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:92vw;
+  background:#1d1d20;border:1px solid var(--gold);color:var(--text);padding:11px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:700;opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:none}
+.toast.err{border-color:var(--bad)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.gate{max-width:420px;margin:8vh auto 0}
+.lock{font-size:34px;margin-bottom:6px}
+.foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.8}
+.badge-ok{color:var(--ok)} .badge-warn{color:var(--warn)} .badge-bad{color:var(--bad)}
+.drag{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><i>D</i><div>DISHA BRAND<small>لوحة التحكم بالمتجر</small></div></div>
+    <div class="btns" id="topBtns">
+      <a class="btn ghost" href="index.html" target="_blank" rel="noopener">المتجر ↗</a>
+      <button class="ghost hide" id="logoutBtn">خروج</button>
+    </div>
+  </div>
+
+  <!-- ====== SETUP ====== -->
+  <div id="setup" class="card gate hide">
+    <div class="lock">🔐</div>
+    <h1>أول مرة — اعمل كلمة سر</h1>
+    <p class="sub">كلمة السر دي بتحمي لوحة التحكم على الجهاز ده بس (بتتخزن في المتصفح). اختار حاجة سهلة تفتكرها.</p>
+    <div class="field"><label>كلمة السر</label><input type="password" id="setPw" autocomplete="new-password" placeholder="على الأقل 4 حروف"></div>
+    <div class="field"><label>تأكيد كلمة السر</label><input type="password" id="setPw2" autocomplete="new-password"></div>
+    <button class="gold" id="setPwBtn">حفظ وابدأ</button>
+  </div>
+
+  <!-- ====== LOGIN ====== -->
+  <div id="login" class="card gate hide">
+    <div class="lock">🔐</div>
+    <h1>تسجيل الدخول</h1>
+    <p class="sub">ادخل كلمة السر اللي عملتها للوحة التحكم.</p>
+    <div class="field"><label>كلمة السر</label><input type="password" id="pw" autocomplete="current-password"></div>
+    <button class="gold" id="loginBtn">دخول</button>
+    <p class="hint">نسيتها؟ امسح بيانات الموقع من المتصفح واعمل واحدة جديدة.</p>
+  </div>
+
+  <!-- ====== APP ====== -->
+  <div id="app" class="hide">
+    <div class="stat">
+      <div><b id="statCount">0</b> منتج في المتجر</div>
+      <div><b id="statNew">0</b> تعديل مش منشور</div>
+      <div><b id="statState">—</b> حالة النشر</div>
+    </div>
+
+    <div class="btns" style="margin-bottom:16px">
+      <button class="gold" id="addBtn">＋ ضيف منتج</button>
+      <button id="reloadBtn">استرجع المنشور</button>
+      <button class="gold" id="publishBtn">نشر التعديلات ↗</button>
+    </div>
+
+    <div class="card" id="editor" hidden>
+      <h2 id="edTitle">منتج جديد</h2>
+      <div class="row c2">
+        <div class="field"><label>اسم المنتج *</label><input id="fName" placeholder="مثال: ساعة رويال تو-تون"></div>
+        <div class="field"><label>القسم</label><select id="fCat"></select></div>
+      </div>
+      <div class="row c3">
+        <div class="field"><label>السعر (ج.م) *</label><input id="fPrice" type="number" min="0" step="1" placeholder="350"></div>
+        <div class="field"><label>سعر قبل الخصم (اختياري)</label><input id="fCompare" type="number" min="0" step="1" placeholder="450"></div>
+        <div class="field"><label>لابل صغير (اختياري)</label><input id="fTag" placeholder="الأكثر طلبًا / جديد / عرض"></div>
+      </div>
+      <div class="field"><label>الوصف</label><textarea id="fDesc" placeholder="سطر أو اتنين عن المنتج"></textarea></div>
+      <div class="field">
+        <label>صورة المنتج</label>
+        <input type="file" id="fImg" accept="image/*">
+        <p class="hint">بتتصغّر تلقائيًا وبتتحول لصيغة سريعة — مقاس مربع أو طولي أفضل حاجة.</p>
+        <div class="thumbs" id="fPreview"></div>
+      </div>
+      <div class="btns">
+        <button class="gold" id="saveBtn">حفظ المنتج</button>
+        <button class="ghost" id="cancelBtn">إلغاء</button>
+        <button class="ghost danger hide" id="delBtn">حذف المنتج</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>منتجات المتجر</h2>
+      <div class="list" id="list"></div>
+      <p class="hint" id="emptyHint" hidden>مفيش منتجات — اضغط «ضيف منتج».</p>
+    </div>
+
+    <div class="card">
+      <h2>إعدادات</h2>
+      <div class="row c2">
+        <div class="field"><label>رقم واتساب الطلبات</label><input id="fWa" placeholder="201028336367" dir="ltr">
+          <p class="hint">بصيغة دولية بدون + (مثال: 201028336367).</p></div>
+        <div class="field"><label>مفتاح النشر (بيتحفظ على الجهاز ده بس)</label><input id="fToken" type="password" dir="ltr" placeholder="ghp_... أو github_pat_...">
+          <p class="hint">مفتاح GitHub بيسمح للوحة ترفع التعديلات للموقع. مرة واحدة بس.</p></div>
+      </div>
+      <button id="saveSettings">حفظ الإعدادات</button>
+    </div>
+
+    <p class="foot">
+      أي تعديل بيتحفظ كمسودة على الجهاز ده لحد ما تضغط «نشر التعديلات».<br>
+      النشر بياخد من دقيقة لدقيقتين لحد ما يظهر على الموقع.
+    </p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const REPO = "yousifma7moud09-lgtm/dishabrand0";
+  const BRANCH = "main";
+  const DATA_PATH = "data/products.json";
+  const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/";
+  const RAW = RAW_BASE + DATA_PATH;
+  const API = "https://api.github.com/repos/" + REPO + "/contents/";
+  const K_PW = "disha.admin.pw";
+  const K_TOKEN = "disha.admin.token";
+  const K_DRAFT = "disha.admin.draft";
+
+  const $ = (s) => document.querySelector(s);
+  const el = (t, cls) => { const n = document.createElement(t); if (cls) n.className = cls; return n; };
+  const money = (n) => Number(n || 0).toLocaleString("en-US");
+
+  let state = null;       // {whatsapp, products:[...]}
+  let dirty = false;
+  let editing = null;     // product id or null
+  let pendingImg = null;  // dataURL for the product being edited
+  const CATS = { watches:"ساعات", sets:"أطقم", bracelets:"أساور", necklaces:"سلاسل", wallets:"محافظ", accessories:"إكسسوارات" };
+
+  /* ---------- utils ---------- */
+  function toast(msg, bad){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.toggle("err", !!bad);
+    t.classList.add("on");
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove("on"), 3200);
+  }
+  async function sha256(s){
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  function b64(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+  const uid = (name) => (name || "item").toString().trim().toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "item";
+
+  /* ---------- gate ---------- */
+  function show(id){ ["setup","login","app"].forEach(s => $("#" + s).classList.toggle("hide", s !== id)); }
+
+  function bootGate(){
+    const pw = localStorage.getItem(K_PW);
+    $("#logoutBtn").classList.toggle("hide", !pw);
+    if (!pw) return show("setup");
+    show("login");
+  }
+
+  $("#setPwBtn").addEventListener("click", async () => {
+    const a = $("#setPw").value.trim(), b = $("#setPw2").value.trim();
+    if (a.length < 4) return toast("كلمة السر قصيرة — 4 حروف على الأقل", true);
+    if (a !== b) return toast("كلمتين السر مش زي بعض", true);
+    localStorage.setItem(K_PW, await sha256(a));
+    toast("تمام — كلمة السر اتحفظت");
+    enterApp();
+  });
+
+  $("#loginBtn").addEventListener("click", async () => {
+    const v = $("#pw").value;
+    if (await sha256(v) === localStorage.getItem(K_PW)) { $("#pw").value = ""; enterApp(); }
+    else toast("كلمة السر غلط", true);
+  });
+  $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#loginBtn").click(); });
+  $("#logoutBtn").addEventListener("click", () => { location.reload(); });
+
+  /* ---------- data ---------- */
+  async function loadRemote(){
+    try {
+      const r = await fetch(RAW + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("http " + r.status);
+      const j = await r.json();
+      if (!j || !Array.isArray(j.products)) throw new Error("bad shape");
+      return { whatsapp: j.whatsapp || "201028336367", products: j.products };
+    } catch (e) {
+      return null;
+    }
+  }
+  function loadLocal(){
+    try { const j = JSON.parse(localStorage.getItem(K_DRAFT) || "null"); return (j && Array.isArray(j.products)) ? j : null; }
+    catch (e) { return null; }
+  }
+  function persist(){
+    if (!state) return;
+    try { localStorage.setItem(K_DRAFT, JSON.stringify(state)); } catch (e) {
+      toast("مساحة المتصفح اتملت — قلل عدد الصور المرفوعة", true);
+    }
+    paintStats();
+  }
+
+  async function enterApp(){
+    show("app");
+    $("#logoutBtn").classList.remove("hide");
+    state = loadLocal();
+    const remote = await loadRemote();
+    if (!state && remote) state = remote;
+    if (!state && !remote) state = { whatsapp: "201028336367", products: [] };
+    if (!state) state = remote;
+    // merge: if a remote copy exists and there is no local draft, use remote
+    $("#fWa").value = state.whatsapp || "201028336367";
+    $("#fToken").value = localStorage.getItem(K_TOKEN) || "";
+    buildCats();
+    renderList();
+    paintStats();
+  }
+
+  function buildCats(){
+    const sel = $("#fCat");
+    sel.innerHTML = Object.keys(CATS).map(k => '<option value="' + k + '">' + CATS[k] + "</option>").join("");
+  }
+
+  /* ---------- render ---------- */
+  function paintStats(){
+    $("#statCount").textContent = state ? state.products.length : 0;
+    $("#statNew").textContent = dirty ? "•" : "0";
+    $("#statState").textContent = dirty ? "فيه تعديلات" : "منشور";
+    $("#statState").className = dirty ? "badge-warn" : "badge-ok";
+  }
+
+  function renderList(){
+    const list = $("#list");
+    list.innerHTML = "";
+    $("#emptyHint").hidden = state.products.length > 0;
+    state.products.forEach((p) => {
+      const it = el("div", "item");
+      const img = el("img"); img.src = p.img || ""; img.alt = p.name || "";
+      const mid = el("div");
+      const nm = el("p", "nm"); nm.textContent = p.name || "(بدون اسم)";
+      const mt = el("p", "mt");
+      mt.innerHTML = "<b>" + money(p.price) + " ج.م</b> · " + (CATS[p.cat] || p.cat || "") +
+        (p.tag ? ' · <span class="pill on">' + p.tag + "</span>" : "");
+      mid.appendChild(nm); mid.appendChild(mt);
+      const acts = el("div", "acts");
+      const b1 = el("button", "sm"); b1.textContent = "تعديل"; b1.onclick = () => openEditor(p.id);
+      const b2 = el("button", "sm ghost danger"); b2.textContent = "حذف"; b2.onclick = () => removeProduct(p.id);
+      acts.appendChild(b1); acts.appendChild(b2);
+      it.appendChild(img); it.appendChild(mid); it.appendChild(acts);
+      list.appendChild(it);
+    });
+  }
+
+  /* ---------- editor ---------- */
+  function openEditor(id){
+    editing = id || null;
+    pendingImg = null;
+    const p = id ? state.products.find(x => x.id === id) : null;
+    $("#edTitle").textContent = p ? "تعديل: " + p.name : "منتج جديد";
+    $("#fName").value = p ? p.name : "";
+    $("#fCat").value = p ? (p.cat || "watches") : "watches";
+    $("#fPrice").value = p ? p.price : "";
+    $("#fCompare").value = p && p.compare ? p.compare : "";
+    $("#fTag").value = p ? (p.tag || "") : "";
+    $("#fDesc").value = p ? (p.desc || "") : "";
+    $("#fImg").value = "";
+    $("#fPreview").innerHTML = "";
+    if (p && p.img) { const im = el("img"); im.src = p.img; $("#fPreview").appendChild(im); }
+    $("#delBtn").classList.toggle("hide", !p);
+    $("#editor").hidden = false;
+    $("#editor").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function closeEditor(){ $("#editor").hidden = true; editing = null; pendingImg = null; }
+
+  $("#addBtn").addEventListener("click", () => openEditor(null));
+  $("#cancelBtn").addEventListener("click", closeEditor);
+
+  $("#fImg").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      pendingImg = await shrink(f);
+      $("#fPreview").innerHTML = "";
+      const im = el("img"); im.src = pendingImg; $("#fPreview").appendChild(im);
+    } catch (err) { toast("مش قادر أقرأ الصورة دي", true); }
+  });
+
+  function shrink(file){
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 820;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const sc = Math.min(1, MAX / Math.max(w, h));
+        w = Math.round(w * sc); h = Math.round(h * sc);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const g = c.getContext("2d");
+        g.fillStyle = "#0a0a0b"; g.fillRect(0, 0, w, h);
+        g.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
+      img.src = url;
+    });
+  }
+
+  $("#saveBtn").addEventListener("click", () => {
+    const name = $("#fName").value.trim();
+    const price = Number($("#fPrice").value);
+    if (!name) return toast("اكتب اسم المنتج", true);
+    if (!price || price <= 0) return toast("اكتب سعر صحيح", true);
+    const data = {
+      name: name,
+      cat: $("#fCat").value,
+      price: price,
+      compare: Number($("#fCompare").value) || 0,
+      tag: $("#fTag").value.trim(),
+      desc: $("#fDesc").value.trim()
+    };
+    if (editing) {
+      const p = state.products.find(x => x.id === editing);
+      Object.assign(p, data);
+      if (pendingImg) p.img = pendingImg;
+    } else {
+      const base = uid(data.name) || "item";
+      let id = base, n = 2;
+      while (state.products.some(p => p.id === id)) { id = base + "-" + n++; }
+      state.products.push(Object.assign({ id: id, img: pendingImg || "" }, data));
+    }
+    dirty = true;
+    persist(); renderList(); closeEditor();
+    toast("اتحفظ كمسودة — اضغط «نشر التعديلات» عشان يظهر");
+  });
+
+  $("#delBtn").addEventListener("click", () => { if (editing) removeProduct(editing); });
+
+  function removeProduct(id){
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    if (!confirm("تحذف «" + p.name + "» من المتجر؟")) return;
+    state.products = state.products.filter(x => x.id !== id);
+    dirty = true;
+    persist(); renderList(); closeEditor();
+    toast("اتشال من المسودة");
+  }
+
+  $("#saveSettings").addEventListener("click", () => {
+    state.whatsapp = ($("#fWa").value || "").replace(/[^0-9]/g, "") || "201028336367";
+    localStorage.setItem(K_TOKEN, $("#fToken").value.trim());
+    dirty = true;
+    persist();
+    toast("الإعدادات اتحفظت");
+  });
+
+  $("#reloadBtn").addEventListener("click", async () => {
+    if (dirty && !confirm("هيتم تجاهل التعديلات اللي مش منشورة. تكمل؟")) return;
+    const r = await loadRemote();
+    if (!r) return toast("مش قادر أجيب النسخة المنشورة — جرّب تاني", true);
+    state = r; dirty = false;
+    localStorage.removeItem(K_DRAFT);
+    $("#fWa").value = state.whatsapp;
+    renderList(); paintStats();
+    toast("رجعت للنسخة المنشورة");
+  });
+
+  /* ---------- publish ---------- */
+  async function putFile(path, base64, message){
+    const token = (localStorage.getItem(K_TOKEN) || "").trim();
+    const url = API + path;
+    const headers = { Authorization: "token " + token, Accept: "application/vnd.github+json" };
+    let sha = null;
+    const g = await fetch(url + "?ref=" + BRANCH, { headers: headers, cache: "no-store" });
+    if (g.ok) { const j = await g.json(); sha = j.sha; }
+    else if (g.status !== 404) { throw new Error("GitHub " + g.status); }
+    const body = { message: message, content: base64, branch: BRANCH };
+    if (sha) body.sha = sha;
+    const r = await fetch(url, {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, headers),
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) {
+      let msg = "GitHub " + r.status;
+      try { const e = await r.json(); if (e && e.message) msg += " — " + e.message; } catch (_) {}
+      throw new Error(msg);
+    }
+  }
+
+  $("#publishBtn").addEventListener("click", async () => {
+    const token = (localStorage.getItem(K_TOKEN) || "").trim();
+    if (!token) return toast("حط مفتاح النشر في «إعدادات» الأول", true);
+    if (!state.products.length) return toast("مفيش منتجات تنشرها", true);
+
+    const btn = $("#publishBtn");
+    btn.disabled = true; btn.textContent = "بينشر...";
+
+    try {
+      // 1) upload any inline (base64) images as real files
+      const out = [];
+      for (const p of state.products) {
+        const item = Object.assign({}, p);
+        if (item.img && item.img.indexOf("data:image/") === 0) {
+          const raw = item.img.split(",")[1];
+          const name = "assets/img/uploads/" + p.id + "-" + Date.now() + ".jpg";
+          await putFile(name, raw, "صورة منتج: " + p.name);
+          item.img = RAW_BASE + name + "?v=" + Date.now();
+        }
+        out.push(item);
+      }
+      // 2) publish the catalog
+      const payload = JSON.stringify({
+        brand: "DISHA BRAND",
+        whatsapp: state.whatsapp,
+        updated: new Date().toISOString(),
+        products: out
+      }, null, 1);
+      await putFile(DATA_PATH, b64(payload), "تحديث المنتجات من لوحة التحكم");
+
+      state.products = out;
+      dirty = false;
+      persist(); renderList();
+      toast("اتنشر ✓ — هيظهر على الموقع خلال دقيقة أو اتنين");
+    } catch (e) {
+      toast("النشر فشل: " + e.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = "نشر التعديلات ↗";
+    }
+  });
+
+  bootGate();
+})();
+</script>
+</body>
+</html>
