@@ -177,7 +177,8 @@ textarea{min-height:74px;resize:vertical}
   const REPO = "yousifma7moud09-lgtm/dishabrand0";
   const BRANCH = "main";
   const DATA_PATH = "data/products.json";
-  const RAW = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/" + DATA_PATH;
+  const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/";
+  const RAW = RAW_BASE + DATA_PATH;
   const API = "https://api.github.com/repos/" + REPO + "/contents/";
   const K_PW = "disha.admin.pw";
   const K_TOKEN = "disha.admin.token";
@@ -474,7 +475,7 @@ textarea{min-height:74px;resize:vertical}
           const raw = item.img.split(",")[1];
           const name = "assets/img/uploads/" + p.id + "-" + Date.now() + ".jpg";
           await putFile(name, raw, "صورة منتج: " + p.name);
-          item.img = name + "?v=" + Date.now();
+          item.img = RAW_BASE + name + "?v=" + Date.now();
         }
         out.push(item);
       }
