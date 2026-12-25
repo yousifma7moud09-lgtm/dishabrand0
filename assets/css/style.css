@@ -23,6 +23,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
+section[id],main[id],#shop,#offer,#why,#contact{scroll-margin-top:96px}
 body{
   margin:0;
   background:var(--ink);
